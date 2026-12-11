@@ -1,0 +1,81 @@
+
+const formulario = document.getElementById("formulario");
+const campoPergunta = document.getElementById("pergunta");
+const chat = document.getElementById("chat");
+const botaoLimpar = document.getElementById("limpar");
+
+let historico = [];
+
+function adicionarMensagem(texto, tipo) {
+    const mensagem = document.createElement("div");
+
+    mensagem.classList.add("mensagem", tipo);
+    mensagem.textContent = texto;
+
+    chat.appendChild(mensagem);
+    chat.scrollTop = chat.scrollHeight;
+}
+
+function gerarResposta(pergunta) {
+    const texto = pergunta.toLowerCase();
+
+    if (texto.includes("programação") || texto.includes("programar")) {
+        return "Você pode explorar áreas como Desenvolvimento Web, Engenharia de Software e Desenvolvimento de Aplicativos. Recomendo começar estudando lógica de programação!";
+    }
+
+    if (texto.includes("tecnologia")) {
+        return "A tecnologia oferece diversas oportunidades! Você pode conhecer áreas como Inteligência Artificial, Ciência de Dados, Cibersegurança e Desenvolvimento de Software.";
+    }
+
+    if (texto.includes("habilidades")) {
+        return "Para identificar suas habilidades, pense nas atividades que você gosta de realizar. Você prefere resolver problemas, criar projetos, trabalhar com pessoas ou analisar informações?";
+    }
+
+    if (texto.includes("curso") || texto.includes("estudar")) {
+        return "Você pode começar com cursos de lógica de programação, HTML, CSS, JavaScript ou Python. A escolha depende da área profissional que deseja explorar.";
+    }
+
+    if (texto.includes("salário")) {
+        return "Os salários variam conforme a profissão, experiência, localização e empresa. Pesquise fontes atualizadas antes de tomar decisões.";
+    }
+
+    return "Podemos explorar suas possibilidades profissionais juntos! Conte um pouco sobre seus interesses, habilidades ou áreas que gostaria de conhecer.";
+}
+
+formulario.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const pergunta = campoPergunta.value.trim();
+
+    if (pergunta === "") return;
+
+    adicionarMensagem(pergunta, "usuario");
+
+    historico.push({
+        role: "user",
+        content: pergunta
+    });
+
+    campoPergunta.value = "";
+
+    const resposta = gerarResposta(pergunta);
+
+    setTimeout(function() {
+        adicionarMensagem(resposta, "ia");
+
+        historico.push({
+            role: "assistant",
+            content: resposta
+        });
+    }, 500);
+});
+
+botaoLimpar.addEventListener("click", function() {
+    chat.innerHTML = "";
+    historico = [];
+
+    adicionarMensagem(
+        "Olá! Sou o CareerIA. Como posso ajudar na sua carreira?",
+        "ia"
+    );
+});
